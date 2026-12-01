@@ -51,7 +51,7 @@ public class FeeCalculator {
         }
 
         int parkingCharge;
-        if (minutes < GRACE_MINUTES) {
+        if (minutes <= GRACE_MINUTES) { // grace period is inclusive (R8)
             parkingCharge = 0;
         } else {
             long fullDays = minutes / MINUTES_PER_DAY;
