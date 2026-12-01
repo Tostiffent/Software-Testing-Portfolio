@@ -1,10 +1,12 @@
 package com.smartparking;
 
+import com.smartparking.model.Reservation;
 import com.smartparking.model.Ticket;
 import com.smartparking.model.Vehicle;
 import com.smartparking.model.VehicleType;
 import com.smartparking.service.FeeCalculator;
 import com.smartparking.service.ParkingLot;
+import com.smartparking.service.ReservationService;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -47,6 +49,17 @@ class FeeDecisionTableTest {
     @DisplayName("TC-DT-10: non-member car, 2 h, lost ticket exit -> Rs.580")
     void nonMemberLostTicketThroughParkingLot() {
         assertEquals(580, lostTicketExitFee(false));
+    }
+
+    @Test
+    @DisplayName("TC-DT-11: member discount is honoured for a reservation check-in (2 h -> Rs.72)")
+    void memberDiscountViaReservation() {
+        ParkingLot lot = new ParkingLot();
+        lot.addSlot("C1", VehicleType.CAR);
+        ReservationService reservations = new ReservationService(lot);
+        Reservation r = reservations.reserve(new Vehicle("KA05MN4321", VehicleType.CAR), T0, true);
+        Ticket t = reservations.checkIn(r.getId(), T0.plusMinutes(10));
+        assertEquals(72, lot.exit(t.getId(), T0.plusMinutes(130)).getFee());
     }
 
     private int lostTicketExitFee(boolean member) {

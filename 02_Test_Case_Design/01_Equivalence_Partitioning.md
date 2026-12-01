@@ -55,6 +55,9 @@ Rule: after removing spaces/hyphens and converting to upper case, the value must
 | TC-REG-18 | I10 | `KA01AB12#4` | Invalid |
 | TC-REG-19 | V4/V5/V6 | `ka-01 ab-1234` normalised | Stored as `KA01AB1234` |
 | TC-REG-20 | I1 | `new Vehicle("KA01AB1234", null)` | Rejected: "Vehicle type is required" |
+| TC-REG-21 ★ | V1 vs V4/V6 | `KA01AB1234` and `ka 01-ab 1234` | Same vehicle (`equals` true, same `hashCode`); different number or type → not equal |
+
+★ Added after mutation-testing analysis (see [05_Test_Automation](../05_Test_Automation/README.md#3-mutation-testing-pit)).
 
 ---
 

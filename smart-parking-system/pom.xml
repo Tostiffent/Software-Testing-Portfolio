@@ -68,6 +68,12 @@
                 <groupId>org.jacoco</groupId>
                 <artifactId>jacoco-maven-plugin</artifactId>
                 <version>0.8.12</version>
+                <configuration>
+                    <!-- Interactive console UI is tested manually, not by unit tests -->
+                    <excludes>
+                        <exclude>com/smartparking/ConsoleApp*</exclude>
+                    </excludes>
+                </configuration>
                 <executions>
                     <execution>
                         <goals><goal>prepare-agent</goal></goals>

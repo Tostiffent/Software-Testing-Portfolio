@@ -41,6 +41,9 @@ Vehicle = CAR (₹40/h). "Outside grace" stay = 120 min (parking charge ₹80). 
 |-------|----------|-------------:|
 | TC-DT-09 | Member car parks 2 h, exits with lost ticket (`exitWithLostTicket`) | ₹572 |
 | TC-DT-10 | Non-member car parks 2 h, exits with lost ticket | ₹580 |
+| TC-DT-11 ★ | Member car reserves, checks in, stays 2 h (rule 6 via reservation path) | ₹72 |
+
+★ Added after mutation-testing analysis: a mutant that dropped the member flag on reservations survived.
 
 ---
 

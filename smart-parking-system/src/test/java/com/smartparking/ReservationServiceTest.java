@@ -127,6 +127,18 @@ class ReservationServiceTest {
     }
 
     @Test
+    @DisplayName("TC-RST-08: vehicle already inside cannot check in to a reservation")
+    void checkInWhileAlreadyInside() {
+        lot.addSlot("C2", VehicleType.CAR);
+        lot.park(car, T0, false);                       // car takes C1
+        Reservation r = service.reserve(car, T0, false); // C2 reserved for the same car
+        assertThrows(IllegalStateException.class, () -> service.checkIn(r.getId(), T0.plusMinutes(5)));
+        assertEquals(ReservationStatus.ACTIVE, r.getStatus());
+        assertEquals(SlotState.RESERVED, lot.getSlot("C2").getState());
+        assertEquals(1, lot.occupiedCount());
+    }
+
+    @Test
     @DisplayName("TC-RST-07: reserve when no slot is free -> ParkingFullException")
     void reserveWhenFull() {
         service.reserve(car, T0, false);

@@ -82,3 +82,6 @@ stateDiagram-v2
 | TC-RST-05 | CANCELLED | checkIn | Rejected |
 | TC-RST-06 | EXPIRED | cancel | Rejected |
 | TC-RST-07 | ACTIVE | reserve when no slot free | `ParkingFullException` |
+| TC-RST-08 ★ | ACTIVE (vehicle already parked elsewhere) | checkIn | Rejected "already inside"; reservation stays ACTIVE, slot stays RESERVED |
+
+★ Added after mutation-testing analysis: removing the "already inside" check from reservation check-in was not detected by the original suite.

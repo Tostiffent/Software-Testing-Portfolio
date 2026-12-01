@@ -21,3 +21,9 @@
 | TC-UC-11 | R13 | Pay before exit | Pay open ticket | Rejected "has not exited yet" |
 | TC-UC-12 | R13 | Pay twice | Pay cash ₹100 for ₹80, then pay again | 2nd payment rejected "already paid" |
 | TC-UC-13 | R4 | Ticket numbering | 3 vehicles enter | IDs `T0001`, `T0002`, `T0003` (unique, sequential) |
+| TC-UC-14 ★ | R5 | "Is vehicle inside?" query | Before entry, after entry (two formats), after exit | false → true → false |
+| TC-UC-15 ★ | R7 | Duration on ticket | Exit after 125 min; query open ticket | 125 min; open ticket rejected |
+| TC-UC-16 ★ | R13 | Receipt details | Pay ₹100 cash for ₹80 | Receipt: T0001, fee 80, paid 100, CASH, change 20; ticket marked PAID |
+| TC-UC-17 ★ | R7 | Ticket history & slot listing | One car enters and exits | 1 closed ticket in history; 3 slots listed |
+
+★ Added after mutation-testing analysis (code that had no test coverage).

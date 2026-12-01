@@ -167,6 +167,57 @@ class ParkingLotScenarioTest {
     }
 
     @Test
+    @DisplayName("TC-UC-14: isInside is true after entry (any format) and false after exit")
+    void insideStatusFollowsEntryAndExit() {
+        assertFalse(lot.isInside("KA01AB1234"));
+        Ticket t = lot.park(car("KA01AB1234"), T0, false);
+        assertTrue(lot.isInside("KA01AB1234"));
+        assertTrue(lot.isInside("ka 01 ab 1234"));
+        assertFalse(lot.isInside(null));
+        lot.exit(t.getId(), T0.plusHours(1));
+        assertFalse(lot.isInside("KA01AB1234"));
+    }
+
+    @Test
+    @DisplayName("TC-UC-15: ticket duration is 125 min after exit; open ticket has no duration")
+    void ticketDuration() {
+        Ticket t = lot.park(car("KA01AB1234"), T0, false);
+        assertThrows(IllegalStateException.class, t::durationMinutes);
+        lot.exit(t.getId(), T0.plusMinutes(125));
+        assertEquals(125, t.durationMinutes());
+        assertEquals(T0.plusMinutes(125), t.getExitTime());
+    }
+
+    @Test
+    @DisplayName("TC-UC-16: receipt and ticket summary show all payment details")
+    void receiptDetails() {
+        Ticket t = lot.park(car("KA01AB1234"), T0, false);
+        lot.exit(t.getId(), T0.plusHours(2));
+        PaymentReceipt receipt = payments.pay(t, 100, PaymentMethod.CASH);
+        assertEquals("T0001", receipt.getTicketId());
+        assertEquals(80, receipt.getFee());
+        assertEquals(100, receipt.getAmountTendered());
+        assertEquals(20, receipt.getChange());
+        assertEquals(PaymentMethod.CASH, receipt.getMethod());
+        assertEquals("Receipt for T0001 | fee Rs.80 | paid Rs.100 via CASH | change Rs.20", receipt.toString());
+        assertTrue(t.toString().startsWith("Ticket T0001 | KA01AB1234 (CAR) | slot C1"));
+        assertTrue(t.toString().contains("fee Rs.80"));
+        assertTrue(t.toString().endsWith("| PAID"));
+        assertEquals("C1 [CAR, AVAILABLE]", lot.getSlot("C1").toString());
+    }
+
+    @Test
+    @DisplayName("TC-UC-17: closed tickets are kept as history; all slots are listed")
+    void historyAndSlotListing() {
+        Ticket t = lot.park(car("KA01AB1234"), T0, false);
+        assertTrue(lot.getClosedTickets().isEmpty());
+        lot.exit(t.getId(), T0.plusHours(1));
+        assertEquals(1, lot.getClosedTickets().size());
+        assertEquals("T0001", lot.getClosedTickets().get(0).getId());
+        assertEquals(3, lot.getSlots().size());
+    }
+
+    @Test
     @DisplayName("TC-UC-13: three entries -> tickets T0001, T0002, T0003")
     void ticketNumbering() {
         assertEquals("T0001", lot.park(car("KA01AB0001"), T0, false).getId());

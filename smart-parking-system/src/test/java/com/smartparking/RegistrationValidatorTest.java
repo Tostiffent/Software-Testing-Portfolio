@@ -10,6 +10,7 @@ import org.junit.jupiter.params.provider.CsvSource;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -62,6 +63,19 @@ class RegistrationValidatorTest {
     void storedNormalised() {
         Vehicle vehicle = new Vehicle("ka-01 ab-1234", VehicleType.CAR);
         assertEquals("KA01AB1234", vehicle.getRegistrationNumber());
+    }
+
+    @Test
+    @DisplayName("TC-REG-21: same vehicle typed in two formats is the same vehicle (equals/hashCode)")
+    void sameVehicleDifferentFormat() {
+        Vehicle a = new Vehicle("KA01AB1234", VehicleType.CAR);
+        Vehicle b = new Vehicle("ka 01-ab 1234", VehicleType.CAR);
+        assertEquals(a, b);
+        assertEquals(a.hashCode(), b.hashCode());
+        assertNotEquals(a, new Vehicle("KA01AB1234", VehicleType.EV));
+        assertNotEquals(a, new Vehicle("KA01AB9999", VehicleType.CAR));
+        assertNotEquals(a, "KA01AB1234");
+        assertEquals("KA01AB1234 (CAR)", a.toString());
     }
 
     @Test
