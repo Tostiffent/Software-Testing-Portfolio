@@ -56,7 +56,7 @@ public class FeeCalculator {
         } else {
             long fullDays = minutes / MINUTES_PER_DAY;
             long remainingMinutes = minutes % MINUTES_PER_DAY;
-            long hours = remainingMinutes / 60;
+            long hours = (remainingMinutes + 59) / 60; // every started hour is charged
             long partial = Math.min(hours * hourlyRate(type), dailyCap(type));
             parkingCharge = (int) (fullDays * dailyCap(type) + partial);
         }
