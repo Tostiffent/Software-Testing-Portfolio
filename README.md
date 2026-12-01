@@ -1,5 +1,11 @@
 # Software Testing Portfolio — Smart Parking Management System
 
+[![Tests](https://github.com/Tostiffent/Software-Testing-Portfolio/actions/workflows/tests.yml/badge.svg)](https://github.com/Tostiffent/Software-Testing-Portfolio/actions/workflows/tests.yml)
+![Tests](https://img.shields.io/badge/tests-124%20passed-brightgreen)
+![Coverage](https://img.shields.io/badge/line%20coverage-95.6%25-brightgreen)
+![Mutation](https://img.shields.io/badge/mutation%20score-98.3%25-brightgreen)
+![Defects](https://img.shields.io/badge/defects-8%20found%20%7C%200%20open-blue)
+
 > **Subject:** Software Testing (Other Component — Online Portfolio using GitHub Activity)
 > **Application under test:** Smart Parking Management System (SPMS)
 
@@ -61,6 +67,7 @@ Software-Testing-Portfolio
 ├── 05_Test_Automation/          ← JUnit 5, JaCoCo, PIT mutation testing, CI
 ├── 06_Test_Reports/             ← test execution summary + generated HTML reports
 ├── 07_Screenshots/              ← evidence screenshots
+├── .github/workflows/tests.yml  ← CI: runs tests, coverage and mutation testing on every push
 └── Conclusion.md
 ```
 
@@ -77,3 +84,37 @@ mvn verify                                 # tests + JaCoCo coverage report (tar
 mvn org.pitest:pitest-maven:mutationCoverage   # mutation testing (target/pit-reports)
 mvn -q compile exec:java                   # launch the interactive console app
 ```
+
+---
+
+## 6. Results at a Glance
+
+| | |
+|---|---|
+| **Testing techniques** | Equivalence Partitioning · Boundary Value Analysis · Decision Table · State Transition · Use-case scenarios |
+| **Test cases designed & executed** | **124** (117 from requirements + 7 added after mutation analysis) |
+| **Execution cycles** | 4: 78.6 % → 99.1 % → 100 % → **100 %** pass |
+| **Defects found** | **8** (2 Critical, 3 High, 3 Medium). All fixed, retested and closed |
+| **Additional activity** | JUnit 5 automation + JaCoCo coverage (**95.6 %** lines) + PIT mutation testing (**98.3 %**) + GitHub Actions CI |
+
+| Deliverable | Link |
+|-------------|------|
+| Test plan | [01_Test_Plan/Test_Plan.md](01_Test_Plan/Test_Plan.md) |
+| Test case design + traceability matrix | [02_Test_Case_Design](02_Test_Case_Design/README.md) |
+| Execution logs (actual results per cycle) | [03_Test_Execution](03_Test_Execution/README.md) |
+| Defect log + 8 defect reports | [04_Defect_Reports](04_Defect_Reports/README.md) |
+| Automation, coverage and mutation analysis | [05_Test_Automation](05_Test_Automation/README.md) |
+| **Test execution summary report** | [06_Test_Reports/Test_Summary_Report.md](06_Test_Reports/Test_Summary_Report.md) |
+| Screenshots | [07_Screenshots](07_Screenshots/README.md) |
+| Conclusion | [Conclusion.md](Conclusion.md) |
+
+---
+
+## 7. Team Contributions
+
+| Member | Contribution | Main artefacts |
+|--------|--------------|----------------|
+| _Member 1_ | Requirement analysis (R1–R13), test plan, test summary report, conclusion | `01_Test_Plan/`, `06_Test_Reports/Test_Summary_Report.md`, `Conclusion.md` |
+| _Member 2_ | Test case design using EP, BVA, decision table and state transition; traceability matrix | `02_Test_Case_Design/` |
+| _Member 3_ | Application code, JUnit 5 test suite, JaCoCo, PIT mutation testing, CI, defect fixes | `smart-parking-system/`, `05_Test_Automation/`, `.github/` |
+| _Member 4_ | Executed the 4 test cycles, analysed failures, wrote and tracked defect reports, retesting, screenshots | `03_Test_Execution/`, `04_Defect_Reports/`, `07_Screenshots/` |
