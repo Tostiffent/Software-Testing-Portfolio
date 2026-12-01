@@ -46,3 +46,11 @@
 
 **13 – Round 1 mutants in `ParkingLot`:** red lines are mutants that survived or were never executed: line 73 (`ensureNotInside` removed), line 107 (`isInside` negated) and line 116 (history list). These led to TC-RST-08, TC-UC-14 and TC-UC-17.
 ![PIT surviving mutants](13_pit_round1_surviving_mutants_ParkingLot.png)
+
+## GitHub
+
+**14 – Public repository on GitHub:** recommended folder structure, CI badge "passing", 30+ commits.
+![GitHub repository](14_github_repository.png)
+
+**15 – GitHub Actions CI run:** `mvn verify` (124 tests + JaCoCo) and PIT mutation testing ran on GitHub's servers and passed. Reports are uploaded as a build artifact.
+![GitHub Actions](15_github_actions_ci_passed.png)
