@@ -67,6 +67,7 @@ Software-Testing-Portfolio
 ├── 06_Test_Reports/             ← test execution summary + generated HTML reports
 ├── 07_Screenshots/              ← evidence screenshots
 ├── .github/workflows/tests.yml  ← CI: runs tests, coverage and mutation testing on every push
+├── Report/                     ← project report (Word + PDF)
 └── Conclusion.md
 ```
 
@@ -106,6 +107,7 @@ mvn -q compile exec:java                   # launch the interactive console app
 | **Test execution summary report** | [06_Test_Reports/Test_Summary_Report.md](06_Test_Reports/Test_Summary_Report.md) |
 | Screenshots | [07_Screenshots](07_Screenshots/README.md) |
 | Conclusion | [Conclusion.md](Conclusion.md) |
+| **Project report** (Word / PDF) | [Report/](Report/Software_Testing_Report_Smart_Parking.pdf) |
 
 ---
 
