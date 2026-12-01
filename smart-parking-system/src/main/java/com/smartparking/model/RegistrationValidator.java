@@ -1,5 +1,6 @@
 package com.smartparking.model;
 
+import java.util.Locale;
 import java.util.regex.Pattern;
 
 /**
@@ -13,12 +14,12 @@ public final class RegistrationValidator {
     private RegistrationValidator() {
     }
 
-    /** Removes spaces and hyphens so "KA 01-AB 1234" becomes "KA01AB1234". */
+    /** Removes spaces and hyphens and upper-cases, so "ka 01-ab 1234" becomes "KA01AB1234". */
     public static String normalize(String raw) {
         if (raw == null) {
             throw new IllegalArgumentException("Registration number is required");
         }
-        return raw.trim().replaceAll("[\\s-]", "");
+        return raw.trim().replaceAll("[\\s-]", "").toUpperCase(Locale.ROOT);
     }
 
     public static boolean isValid(String raw) {
