@@ -21,7 +21,7 @@ public class PaymentProcessor {
             throw new IllegalArgumentException("Amount cannot be negative");
         }
         int fee = ticket.getFee();
-        if (amountTendered <= fee) {
+        if (amountTendered < fee) {
             throw new IllegalArgumentException("Insufficient amount: fee is Rs." + fee + ", tendered Rs." + amountTendered);
         }
         int change = amountTendered - fee;
