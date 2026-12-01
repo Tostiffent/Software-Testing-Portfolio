@@ -38,7 +38,7 @@ public class ParkingSlot {
     }
 
     public void occupy() {
-        if (state == SlotState.OCCUPIED) {
+        if (state != SlotState.AVAILABLE && state != SlotState.RESERVED) {
             throw invalid("occupy");
         }
         state = SlotState.OCCUPIED;
