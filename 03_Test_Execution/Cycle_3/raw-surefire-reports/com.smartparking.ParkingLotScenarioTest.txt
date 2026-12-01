@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: M3 Entry/Exit/Payment - Use-case scenarios (R4-R13)
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.370 s -- in M3 Entry/Exit/Payment - Use-case scenarios (R4-R13)

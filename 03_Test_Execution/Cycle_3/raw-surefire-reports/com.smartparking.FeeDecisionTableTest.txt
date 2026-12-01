@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: M4 Fee rules - Decision Table (R8, R11)
+-------------------------------------------------------------------------------
+Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.069 s -- in M4 Fee rules - Decision Table (R8, R11)
