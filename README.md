@@ -44,7 +44,7 @@ The **Smart Parking Management System** automates a multi-level parking facility
 | **M5 Reservation** | Pre-book a slot; reservation is held for 30 minutes, then expires |
 | **M6 Payment** | Cash / Card / UPI; rejects under-payment, returns change for cash, exact amount for digital |
 
-The application is written in **Java 21** (Maven project in [`smart-parking-system/`](smart-parking-system/)) and includes an interactive console front end.
+The application is written in **Java 17** (Maven project in [`smart-parking-system/`](smart-parking-system/)) and includes an interactive console front end.
 
 ---
 

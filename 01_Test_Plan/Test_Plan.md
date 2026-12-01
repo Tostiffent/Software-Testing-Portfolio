@@ -4,7 +4,7 @@
 |-------|-------|
 | Document ID | SPMS-TP-01 |
 | Version | 1.0 |
-| Application | Smart Parking Management System v1.0 (Java 21 / Maven) |
+| Application | Smart Parking Management System v1.0 (Java 17 / Maven) |
 | Prepared by | Test Lead (Member 1) |
 | Reviewed by | Whole team |
 | Standard followed | IEEE 829 (adapted) |
@@ -73,7 +73,7 @@ All requirements R1–R13 above, across modules M1–M6, at **unit**, **integrat
 | Item | Details |
 |------|---------|
 | OS | Ubuntu Linux 24.04 (team laptops), ubuntu-latest (CI) |
-| Language / runtime | OpenJDK 21 |
+| Language / runtime | OpenJDK 17 (Java 17 language level) |
 | Build tool | Apache Maven 3.8 |
 | Frameworks | JUnit Jupiter 5.10, JaCoCo 0.8.12, PIT 1.15 |
 | Version control | Git + GitHub |
