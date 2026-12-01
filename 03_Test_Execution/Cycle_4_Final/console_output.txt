@@ -1,0 +1,68 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] ---------------< com.smartparking:smart-parking-system >----------------
+[INFO] Building Smart Parking Management System 1.0.0
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- maven-clean-plugin:2.5:clean (default-clean) @ smart-parking-system ---
+[INFO] Deleting /home/rayyaan/ST/Software-Testing-Portfolio/smart-parking-system/target
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:prepare-agent (default) @ smart-parking-system ---
+[INFO] argLine set to -javaagent:/home/rayyaan/.m2/repository/org/jacoco/org.jacoco.agent/0.8.12/org.jacoco.agent-0.8.12-runtime.jar=destfile=/home/rayyaan/ST/Software-Testing-Portfolio/smart-parking-system/target/jacoco.exec,excludes=com/smartparking/ConsoleApp*
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:resources (default-resources) @ smart-parking-system ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/rayyaan/ST/Software-Testing-Portfolio/smart-parking-system/src/main/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:compile (default-compile) @ smart-parking-system ---
+[INFO] Recompiling the module because of changed source code.
+[INFO] Compiling 16 source files with javac [debug release 17] to target/classes
+[INFO] 
+[INFO] --- maven-resources-plugin:2.6:testResources (default-testResources) @ smart-parking-system ---
+[INFO] Using 'UTF-8' encoding to copy filtered resources.
+[INFO] skip non existing resourceDirectory /home/rayyaan/ST/Software-Testing-Portfolio/smart-parking-system/src/test/resources
+[INFO] 
+[INFO] --- maven-compiler-plugin:3.13.0:testCompile (default-testCompile) @ smart-parking-system ---
+[INFO] Recompiling the module because of changed dependency.
+[INFO] Compiling 8 source files with javac [debug release 17] to target/test-classes
+[INFO] 
+[INFO] --- maven-surefire-plugin:3.2.5:test (default-test) @ smart-parking-system ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running M3 Entry/Exit/Payment - Use-case scenarios (R4-R13)
+[INFO] Tests run: 17, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.390 s -- in M3 Entry/Exit/Payment - Use-case scenarios (R4-R13)
+[INFO] Running M6 Payment - BVA and Equivalence Partitioning (R13)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.405 s -- in M6 Payment - BVA and Equivalence Partitioning (R13)
+[INFO] Running M3 Slot allocation by vehicle type - Equivalence Partitioning (R4, R6)
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in M3 Slot allocation by vehicle type - Equivalence Partitioning (R4, R6)
+[INFO] Running M1 Vehicle registration - Equivalence Partitioning (R1, R2)
+[INFO] Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s -- in M1 Vehicle registration - Equivalence Partitioning (R1, R2)
+[INFO] Running M4 Fee calculation - Boundary Value Analysis (R8-R10)
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in M4 Fee calculation - Boundary Value Analysis (R8-R10)
+[INFO] Running M5 Reservation - BVA and State Transition (R12)
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.072 s -- in M5 Reservation - BVA and State Transition (R12)
+[INFO] Running M2 Slot life cycle - State Transition (R3)
+[INFO] Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.110 s -- in M2 Slot life cycle - State Transition (R3)
+[INFO] Running M4 Fee rules - Decision Table (R8, R11)
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.058 s -- in M4 Fee rules - Decision Table (R8, R11)
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 124, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- maven-jar-plugin:2.4:jar (default-jar) @ smart-parking-system ---
+[INFO] Building jar: /home/rayyaan/ST/Software-Testing-Portfolio/smart-parking-system/target/smart-parking-system-1.0.0.jar
+[INFO] 
+[INFO] --- jacoco-maven-plugin:0.8.12:report (report) @ smart-parking-system ---
+[INFO] Loading execution data file /home/rayyaan/ST/Software-Testing-Portfolio/smart-parking-system/target/jacoco.exec
+[INFO] Analyzed bundle 'Smart Parking Management System' with 15 classes
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  9.540 s
+[INFO] Finished at: 2026-12-02T02:36:45+05:30
+[INFO] ------------------------------------------------------------------------

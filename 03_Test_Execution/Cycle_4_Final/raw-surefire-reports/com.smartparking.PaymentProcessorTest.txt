@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: M6 Payment - BVA and Equivalence Partitioning (R13)
+-------------------------------------------------------------------------------
+Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.405 s -- in M6 Payment - BVA and Equivalence Partitioning (R13)

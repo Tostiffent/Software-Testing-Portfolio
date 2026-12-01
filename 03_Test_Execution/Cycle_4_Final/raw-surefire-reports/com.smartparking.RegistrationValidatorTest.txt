@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: M1 Vehicle registration - Equivalence Partitioning (R1, R2)
+-------------------------------------------------------------------------------
+Tests run: 21, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.153 s -- in M1 Vehicle registration - Equivalence Partitioning (R1, R2)

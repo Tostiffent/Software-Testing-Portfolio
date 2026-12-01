@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: M4 Fee calculation - Boundary Value Analysis (R8-R10)
+-------------------------------------------------------------------------------
+Tests run: 22, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.148 s -- in M4 Fee calculation - Boundary Value Analysis (R8-R10)
