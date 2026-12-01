@@ -116,7 +116,16 @@ public class ParkingLot {
         return Collections.unmodifiableList(closedTickets);
     }
 
+    /** Free slot of the vehicle's own type; an EV falls back to a CAR slot when no EV slot is free (R4). */
     Optional<ParkingSlot> findAvailableSlot(VehicleType type) {
+        Optional<ParkingSlot> slot = firstFree(type);
+        if (slot.isEmpty() && type == VehicleType.EV) {
+            slot = firstFree(VehicleType.CAR);
+        }
+        return slot;
+    }
+
+    private Optional<ParkingSlot> firstFree(VehicleType type) {
         return slots.values().stream()
                 .filter(s -> s.getType() == type && s.isAvailable())
                 .findFirst();
