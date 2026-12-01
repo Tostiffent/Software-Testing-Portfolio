@@ -16,15 +16,15 @@ Every failed test case was analysed. Genuine product faults were logged as defec
 | [DEF-005](DEF-005.md) | Member discount is also applied to the lost-ticket penalty | M4 Fee Calculation | R11 | Medium | P2 | Cycle 1 | v1.1 | **Closed** |
 | [DEF-006](DEF-006.md) | Paying the exact amount is rejected as "insufficient" | M6 Payment | R13 | Critical | P1 | Cycle 1 | v1.1 | **Closed** |
 | [DEF-007](DEF-007.md) | EV is refused when EV slots are full although car slots are free | M3 Entry / Exit | R4 | Medium | P2 | Cycle 1 | v1.1 | **Closed** |
-| [DEF-008](DEF-008.md) | A stay of exactly 15 minutes is charged (grace period should be inclusive) | M4 Fee Calculation | R8 | High | P1 | Cycle 2 (regression) | — | **New** |
+| [DEF-008](DEF-008.md) | A stay of exactly 15 minutes is charged (grace period should be inclusive) | M4 Fee Calculation | R8 | High | P1 | Cycle 2 (regression) | v1.2 | **Closed** |
 
 ## Defect statistics
 
 | Metric | Value |
 |--------|------:|
 | Total defects logged | 8 |
-| Closed | 7 |
-| Open | 1 |
+| Closed | 8 |
+| Open | 0 |
 | Severity — Critical | 2 |
 | Severity — High | 3 |
 | Severity — Medium | 3 |
