@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Reservation.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Smart Parking Management System</a> &gt; <a href="index.source.html" class="el_package">com.smartparking.model</a> &gt; <span class="el_source">Reservation.java</span></div><h1>Reservation.java</h1><pre class="source lang-java linenums">package com.smartparking.model;
+
+import java.time.LocalDateTime;
+
+/** A slot held for a vehicle for a limited time window (R12). */
+public class Reservation {
+
+    private final String id;
+    private final Vehicle vehicle;
+    private final ParkingSlot slot;
+    private final LocalDateTime reservedAt;
+    private final boolean member;
+<span class="fc" id="L13">    private ReservationStatus status = ReservationStatus.ACTIVE;</span>
+
+<span class="fc" id="L15">    public Reservation(String id, Vehicle vehicle, ParkingSlot slot, LocalDateTime reservedAt, boolean member) {</span>
+<span class="fc" id="L16">        this.id = id;</span>
+<span class="fc" id="L17">        this.vehicle = vehicle;</span>
+<span class="fc" id="L18">        this.slot = slot;</span>
+<span class="fc" id="L19">        this.reservedAt = reservedAt;</span>
+<span class="fc" id="L20">        this.member = member;</span>
+<span class="fc" id="L21">    }</span>
+
+    public String getId() {
+<span class="fc" id="L24">        return id;</span>
+    }
+
+    public Vehicle getVehicle() {
+<span class="fc" id="L28">        return vehicle;</span>
+    }
+
+    public ParkingSlot getSlot() {
+<span class="fc" id="L32">        return slot;</span>
+    }
+
+    public LocalDateTime getReservedAt() {
+<span class="fc" id="L36">        return reservedAt;</span>
+    }
+
+    public boolean isMember() {
+<span class="fc" id="L40">        return member;</span>
+    }
+
+    public ReservationStatus getStatus() {
+<span class="fc" id="L44">        return status;</span>
+    }
+
+    public void setStatus(ReservationStatus status) {
+<span class="fc" id="L48">        this.status = status;</span>
+<span class="fc" id="L49">    }</span>
+
+    @Override
+    public String toString() {
+<span class="nc" id="L53">        return &quot;Reservation &quot; + id + &quot; | &quot; + vehicle + &quot; | slot &quot; + slot.getId() + &quot; | at &quot; + reservedAt + &quot; | &quot; + status;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

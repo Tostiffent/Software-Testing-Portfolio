@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ParkingLot.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Smart Parking Management System</a> &gt; <a href="index.source.html" class="el_package">com.smartparking.service</a> &gt; <span class="el_source">ParkingLot.java</span></div><h1>ParkingLot.java</h1><pre class="source lang-java linenums">package com.smartparking.service;
+
+import com.smartparking.model.ParkingSlot;
+import com.smartparking.model.RegistrationValidator;
+import com.smartparking.model.SlotState;
+import com.smartparking.model.Ticket;
+import com.smartparking.model.Vehicle;
+import com.smartparking.model.VehicleType;
+
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+
+/** Entry / exit, slot allocation and ticketing (R4 - R7). */
+public class ParkingLot {
+
+<span class="fc" id="L23">    private final Map&lt;String, ParkingSlot&gt; slots = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L24">    private final Map&lt;String, Ticket&gt; activeTickets = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L25">    private final Map&lt;String, Ticket&gt; activeByRegistration = new HashMap&lt;&gt;();</span>
+<span class="fc" id="L26">    private final List&lt;Ticket&gt; closedTickets = new ArrayList&lt;&gt;();</span>
+    private final FeeCalculator feeCalculator;
+<span class="fc" id="L28">    private int ticketSequence = 0;</span>
+
+<span class="fc" id="L30">    public ParkingLot(FeeCalculator feeCalculator) {</span>
+<span class="fc" id="L31">        this.feeCalculator = feeCalculator;</span>
+<span class="fc" id="L32">    }</span>
+
+    public ParkingLot() {
+<span class="fc" id="L35">        this(new FeeCalculator());</span>
+<span class="fc" id="L36">    }</span>
+
+    public ParkingSlot addSlot(String id, VehicleType type) {
+<span class="pc bpc" id="L39" title="1 of 2 branches missed.">        if (slots.containsKey(id)) {</span>
+<span class="nc" id="L40">            throw new IllegalArgumentException(&quot;Duplicate slot id &quot; + id);</span>
+        }
+<span class="fc" id="L42">        ParkingSlot slot = new ParkingSlot(id, type);</span>
+<span class="fc" id="L43">        slots.put(id, slot);</span>
+<span class="fc" id="L44">        return slot;</span>
+    }
+
+    public ParkingSlot getSlot(String id) {
+<span class="fc" id="L48">        ParkingSlot slot = slots.get(id);</span>
+<span class="pc bpc" id="L49" title="1 of 2 branches missed.">        if (slot == null) {</span>
+<span class="nc" id="L50">            throw new IllegalArgumentException(&quot;Unknown slot &quot; + id);</span>
+        }
+<span class="fc" id="L52">        return slot;</span>
+    }
+
+    public List&lt;ParkingSlot&gt; getSlots() {
+<span class="fc" id="L56">        return Collections.unmodifiableList(new ArrayList&lt;&gt;(slots.values()));</span>
+    }
+
+    /** Vehicle enters: allocate a slot and issue a ticket. */
+    public Ticket park(Vehicle vehicle, LocalDateTime entryTime, boolean member) {
+<span class="pc bpc" id="L61" title="2 of 4 branches missed.">        if (vehicle == null || entryTime == null) {</span>
+<span class="nc" id="L62">            throw new IllegalArgumentException(&quot;Vehicle and entry time are required&quot;);</span>
+        }
+<span class="fc" id="L64">        ensureNotInside(vehicle);</span>
+<span class="fc" id="L65">        ParkingSlot slot = findAvailableSlot(vehicle.getType())</span>
+<span class="fc" id="L66">                .orElseThrow(() -&gt; new ParkingFullException(vehicle.getType()));</span>
+<span class="fc" id="L67">        slot.occupy();</span>
+<span class="fc" id="L68">        return issueTicket(vehicle, slot, entryTime, member);</span>
+    }
+
+    /** Vehicle with a reservation enters into its reserved slot (used by ReservationService). */
+    Ticket parkInReservedSlot(Vehicle vehicle, ParkingSlot slot, LocalDateTime entryTime, boolean member) {
+<span class="fc" id="L73">        ensureNotInside(vehicle);</span>
+<span class="fc" id="L74">        slot.occupy();</span>
+<span class="fc" id="L75">        return issueTicket(vehicle, slot, entryTime, member);</span>
+    }
+
+    /** Vehicle exits with its ticket: compute fee, close ticket, free slot. */
+    public Ticket exit(String ticketId, LocalDateTime exitTime) {
+<span class="fc" id="L80">        Ticket ticket = activeTickets.get(ticketId);</span>
+<span class="fc bfc" id="L81" title="All 2 branches covered.">        if (ticket == null) {</span>
+<span class="fc" id="L82">            throw new IllegalArgumentException(&quot;No active ticket &quot; + ticketId);</span>
+        }
+<span class="fc" id="L84">        return close(ticket, exitTime, false);</span>
+    }
+
+    /** Vehicle exits without its ticket: looked up by registration, penalty applied. */
+    public Ticket exitWithLostTicket(String registrationNumber, LocalDateTime exitTime) {
+<span class="fc" id="L89">        Ticket ticket = activeByRegistration.get(RegistrationValidator.normalize(registrationNumber));</span>
+<span class="pc bpc" id="L90" title="1 of 2 branches missed.">        if (ticket == null) {</span>
+<span class="nc" id="L91">            throw new IllegalArgumentException(&quot;Vehicle &quot; + registrationNumber + &quot; is not inside&quot;);</span>
+        }
+<span class="fc" id="L93">        return close(ticket, exitTime, true);</span>
+    }
+
+    public int availableCount(VehicleType type) {
+<span class="fc" id="L97">        int count = 0;</span>
+<span class="fc bfc" id="L98" title="All 2 branches covered.">        for (ParkingSlot slot : slots.values()) {</span>
+<span class="fc bfc" id="L99" title="All 4 branches covered.">            if (slot.getType() == type &amp;&amp; slot.getState() == SlotState.AVAILABLE) {</span>
+<span class="fc" id="L100">                count++;</span>
+            }
+<span class="fc" id="L102">        }</span>
+<span class="fc" id="L103">        return count;</span>
+    }
+
+    public boolean isInside(String registrationNumber) {
+<span class="fc bfc" id="L107" title="All 2 branches covered.">        return registrationNumber != null</span>
+<span class="fc bfc" id="L108" title="All 2 branches covered.">                &amp;&amp; activeByRegistration.containsKey(RegistrationValidator.normalize(registrationNumber));</span>
+    }
+
+    public int occupiedCount() {
+<span class="fc" id="L112">        return activeTickets.size();</span>
+    }
+
+    public List&lt;Ticket&gt; getClosedTickets() {
+<span class="fc" id="L116">        return Collections.unmodifiableList(closedTickets);</span>
+    }
+
+    /** Free slot of the vehicle's own type; an EV falls back to a CAR slot when no EV slot is free (R4). */
+    Optional&lt;ParkingSlot&gt; findAvailableSlot(VehicleType type) {
+<span class="fc" id="L121">        Optional&lt;ParkingSlot&gt; slot = firstFree(type);</span>
+<span class="fc bfc" id="L122" title="All 4 branches covered.">        if (slot.isEmpty() &amp;&amp; type == VehicleType.EV) {</span>
+<span class="fc" id="L123">            slot = firstFree(VehicleType.CAR);</span>
+        }
+<span class="fc" id="L125">        return slot;</span>
+    }
+
+    private Optional&lt;ParkingSlot&gt; firstFree(VehicleType type) {
+<span class="fc" id="L129">        return slots.values().stream()</span>
+<span class="fc bfc" id="L130" title="All 4 branches covered.">                .filter(s -&gt; s.getType() == type &amp;&amp; s.isAvailable())</span>
+<span class="fc" id="L131">                .findFirst();</span>
+    }
+
+    private void ensureNotInside(Vehicle vehicle) {
+<span class="fc bfc" id="L135" title="All 2 branches covered.">        if (activeByRegistration.containsKey(vehicle.getRegistrationNumber())) {</span>
+<span class="fc" id="L136">            throw new IllegalStateException(&quot;Vehicle &quot; + vehicle.getRegistrationNumber() + &quot; is already inside&quot;);</span>
+        }
+<span class="fc" id="L138">    }</span>
+
+    private Ticket issueTicket(Vehicle vehicle, ParkingSlot slot, LocalDateTime entryTime, boolean member) {
+<span class="fc" id="L141">        String id = String.format(&quot;T%04d&quot;, ++ticketSequence);</span>
+<span class="fc" id="L142">        Ticket ticket = new Ticket(id, vehicle, slot, entryTime, member);</span>
+<span class="fc" id="L143">        activeTickets.put(id, ticket);</span>
+<span class="fc" id="L144">        activeByRegistration.put(vehicle.getRegistrationNumber(), ticket);</span>
+<span class="fc" id="L145">        return ticket;</span>
+    }
+
+    private Ticket close(Ticket ticket, LocalDateTime exitTime, boolean lostTicket) {
+<span class="pc bpc" id="L149" title="1 of 4 branches missed.">        if (exitTime == null || exitTime.isBefore(ticket.getEntryTime())) {</span>
+<span class="fc" id="L150">            throw new IllegalArgumentException(&quot;Exit time cannot be before entry time&quot;);</span>
+        }
+<span class="fc" id="L152">        long minutes = Duration.between(ticket.getEntryTime(), exitTime).toMinutes();</span>
+<span class="fc" id="L153">        int fee = feeCalculator.calculate(ticket.getVehicle().getType(), minutes, ticket.isMember(), lostTicket);</span>
+<span class="fc" id="L154">        ticket.close(exitTime, fee);</span>
+<span class="fc" id="L155">        ticket.getSlot().release();</span>
+<span class="fc" id="L156">        activeTickets.remove(ticket.getId());</span>
+<span class="fc" id="L157">        activeByRegistration.remove(ticket.getVehicle().getRegistrationNumber());</span>
+<span class="fc" id="L158">        closedTickets.add(ticket);</span>
+<span class="fc" id="L159">        return ticket;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

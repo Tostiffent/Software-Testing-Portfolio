@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>ReservationService.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Smart Parking Management System</a> &gt; <a href="index.source.html" class="el_package">com.smartparking.service</a> &gt; <span class="el_source">ReservationService.java</span></div><h1>ReservationService.java</h1><pre class="source lang-java linenums">package com.smartparking.service;
+
+import com.smartparking.model.ParkingSlot;
+import com.smartparking.model.Reservation;
+import com.smartparking.model.ReservationStatus;
+import com.smartparking.model.Ticket;
+import com.smartparking.model.Vehicle;
+
+import java.time.LocalDateTime;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+/** Slot reservations held for 30 minutes (R12). */
+public class ReservationService {
+
+    public static final int HOLD_MINUTES = 30;
+
+    private final ParkingLot parkingLot;
+<span class="fc" id="L19">    private final Map&lt;String, Reservation&gt; reservations = new LinkedHashMap&lt;&gt;();</span>
+<span class="fc" id="L20">    private int sequence = 0;</span>
+
+<span class="fc" id="L22">    public ReservationService(ParkingLot parkingLot) {</span>
+<span class="fc" id="L23">        this.parkingLot = parkingLot;</span>
+<span class="fc" id="L24">    }</span>
+
+    public Reservation reserve(Vehicle vehicle, LocalDateTime at, boolean member) {
+<span class="pc bpc" id="L27" title="2 of 4 branches missed.">        if (vehicle == null || at == null) {</span>
+<span class="nc" id="L28">            throw new IllegalArgumentException(&quot;Vehicle and time are required&quot;);</span>
+        }
+<span class="fc" id="L30">        ParkingSlot slot = parkingLot.findAvailableSlot(vehicle.getType())</span>
+<span class="fc" id="L31">                .orElseThrow(() -&gt; new ParkingFullException(vehicle.getType()));</span>
+<span class="fc" id="L32">        slot.reserve();</span>
+<span class="fc" id="L33">        String id = String.format(&quot;R%04d&quot;, ++sequence);</span>
+<span class="fc" id="L34">        Reservation reservation = new Reservation(id, vehicle, slot, at, member);</span>
+<span class="fc" id="L35">        reservations.put(id, reservation);</span>
+<span class="fc" id="L36">        return reservation;</span>
+    }
+
+    public Ticket checkIn(String reservationId, LocalDateTime at) {
+<span class="fc" id="L40">        Reservation reservation = get(reservationId);</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">        if (reservation.getStatus() != ReservationStatus.ACTIVE) {</span>
+<span class="fc" id="L42">            throw new IllegalStateException(&quot;Reservation &quot; + reservationId + &quot; is &quot; + reservation.getStatus());</span>
+        }
+<span class="fc bfc" id="L44" title="All 2 branches covered.">        if (isOverdue(reservation, at)) {</span>
+<span class="fc" id="L45">            expire(reservation);</span>
+<span class="fc" id="L46">            throw new IllegalStateException(&quot;Reservation &quot; + reservationId + &quot; has expired&quot;);</span>
+        }
+<span class="fc" id="L48">        Ticket ticket = parkingLot.parkInReservedSlot(</span>
+<span class="fc" id="L49">                reservation.getVehicle(), reservation.getSlot(), at, reservation.isMember());</span>
+<span class="fc" id="L50">        reservation.setStatus(ReservationStatus.CHECKED_IN);</span>
+<span class="fc" id="L51">        return ticket;</span>
+    }
+
+    public void cancel(String reservationId) {
+<span class="fc" id="L55">        Reservation reservation = get(reservationId);</span>
+<span class="fc bfc" id="L56" title="All 2 branches covered.">        if (reservation.getStatus() != ReservationStatus.ACTIVE) {</span>
+<span class="fc" id="L57">            throw new IllegalStateException(&quot;Reservation &quot; + reservationId + &quot; is &quot; + reservation.getStatus());</span>
+        }
+<span class="fc" id="L59">        reservation.getSlot().release();</span>
+<span class="fc" id="L60">        reservation.setStatus(ReservationStatus.CANCELLED);</span>
+<span class="fc" id="L61">    }</span>
+
+    /** Expires every active reservation whose hold window has passed. Returns how many expired. */
+    public int expireOverdue(LocalDateTime now) {
+<span class="fc" id="L65">        int expired = 0;</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">        for (Reservation reservation : reservations.values()) {</span>
+<span class="pc bpc" id="L67" title="1 of 4 branches missed.">            if (reservation.getStatus() == ReservationStatus.ACTIVE &amp;&amp; isOverdue(reservation, now)) {</span>
+<span class="fc" id="L68">                expire(reservation);</span>
+<span class="fc" id="L69">                expired++;</span>
+            }
+<span class="fc" id="L71">        }</span>
+<span class="fc" id="L72">        return expired;</span>
+    }
+
+    public Reservation get(String reservationId) {
+<span class="fc" id="L76">        Reservation reservation = reservations.get(reservationId);</span>
+<span class="pc bpc" id="L77" title="1 of 2 branches missed.">        if (reservation == null) {</span>
+<span class="nc" id="L78">            throw new IllegalArgumentException(&quot;Unknown reservation &quot; + reservationId);</span>
+        }
+<span class="fc" id="L80">        return reservation;</span>
+    }
+
+    private boolean isOverdue(Reservation reservation, LocalDateTime at) {
+<span class="fc" id="L84">        return at.isAfter(reservation.getReservedAt().plusMinutes(HOLD_MINUTES));</span>
+    }
+
+    private void expire(Reservation reservation) {
+<span class="fc" id="L88">        reservation.getSlot().release();</span>
+<span class="fc" id="L89">        reservation.setStatus(ReservationStatus.EXPIRED);</span>
+<span class="fc" id="L90">    }</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

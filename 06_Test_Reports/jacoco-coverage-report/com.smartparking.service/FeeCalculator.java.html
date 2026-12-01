@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>FeeCalculator.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">Smart Parking Management System</a> &gt; <a href="index.source.html" class="el_package">com.smartparking.service</a> &gt; <span class="el_source">FeeCalculator.java</span></div><h1>FeeCalculator.java</h1><pre class="source lang-java linenums">package com.smartparking.service;
+
+import com.smartparking.model.VehicleType;
+
+/**
+ * Parking fee rules (R8 - R11).
+ * &lt;ul&gt;
+ *   &lt;li&gt;0-15 minutes (inclusive): free grace period&lt;/li&gt;
+ *   &lt;li&gt;after grace: every started hour is charged (rounded up)&lt;/li&gt;
+ *   &lt;li&gt;each 24-hour block is capped at the daily maximum&lt;/li&gt;
+ *   &lt;li&gt;members: 10% off the parking charge only&lt;/li&gt;
+ *   &lt;li&gt;lost ticket: flat Rs.500 penalty, never discounted&lt;/li&gt;
+ * &lt;/ul&gt;
+ */
+<span class="fc" id="L15">public class FeeCalculator {</span>
+
+    public static final int GRACE_MINUTES = 15;
+    public static final int LOST_TICKET_PENALTY = 500;
+    public static final double MEMBER_DISCOUNT = 0.10;
+    private static final int MINUTES_PER_DAY = 24 * 60;
+
+    public int hourlyRate(VehicleType type) {
+<span class="pc bpc" id="L23" title="1 of 4 branches missed.">        switch (type) {</span>
+<span class="fc" id="L24">            case MOTORCYCLE: return 20;</span>
+<span class="fc" id="L25">            case CAR:        return 40;</span>
+<span class="fc" id="L26">            case EV:         return 30;</span>
+<span class="nc" id="L27">            default: throw new IllegalArgumentException(&quot;Unknown type &quot; + type);</span>
+        }
+    }
+
+    public int dailyCap(VehicleType type) {
+<span class="pc bpc" id="L32" title="1 of 4 branches missed.">        switch (type) {</span>
+<span class="fc" id="L33">            case MOTORCYCLE: return 150;</span>
+<span class="fc" id="L34">            case CAR:        return 300;</span>
+<span class="fc" id="L35">            case EV:         return 250;</span>
+<span class="nc" id="L36">            default: throw new IllegalArgumentException(&quot;Unknown type &quot; + type);</span>
+        }
+    }
+
+    /** Fee for a normal exit. */
+    public int calculate(VehicleType type, long minutes, boolean member) {
+<span class="fc" id="L42">        return calculate(type, minutes, member, false);</span>
+    }
+
+    public int calculate(VehicleType type, long minutes, boolean member, boolean lostTicket) {
+<span class="pc bpc" id="L46" title="1 of 2 branches missed.">        if (type == null) {</span>
+<span class="nc" id="L47">            throw new IllegalArgumentException(&quot;Vehicle type is required&quot;);</span>
+        }
+<span class="fc bfc" id="L49" title="All 2 branches covered.">        if (minutes &lt; 0) {</span>
+<span class="fc" id="L50">            throw new IllegalArgumentException(&quot;Duration cannot be negative: &quot; + minutes);</span>
+        }
+
+        int parkingCharge;
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (minutes &lt;= GRACE_MINUTES) { // grace period is inclusive (R8)</span>
+<span class="fc" id="L55">            parkingCharge = 0;</span>
+        } else {
+<span class="fc" id="L57">            long fullDays = minutes / MINUTES_PER_DAY;</span>
+<span class="fc" id="L58">            long remainingMinutes = minutes % MINUTES_PER_DAY;</span>
+<span class="fc" id="L59">            long hours = (remainingMinutes + 59) / 60; // every started hour is charged</span>
+<span class="fc" id="L60">            long partial = Math.min(hours * hourlyRate(type), dailyCap(type));</span>
+<span class="fc" id="L61">            parkingCharge = (int) (fullDays * dailyCap(type) + partial);</span>
+        }
+
+        // Member discount applies to the parking charge only (R11) ...
+<span class="fc bfc" id="L65" title="All 2 branches covered.">        double total = member ? parkingCharge * (1 - MEMBER_DISCOUNT) : parkingCharge;</span>
+        // ... the lost-ticket penalty is never discounted.
+<span class="fc bfc" id="L67" title="All 2 branches covered.">        if (lostTicket) {</span>
+<span class="fc" id="L68">            total += LOST_TICKET_PENALTY;</span>
+        }
+<span class="fc" id="L70">        return (int) Math.round(total);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

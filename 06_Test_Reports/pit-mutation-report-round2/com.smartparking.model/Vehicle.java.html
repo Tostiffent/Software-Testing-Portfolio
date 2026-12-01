@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta http-equiv="Content-Type" content="text/html;charset=UTF-8">
+    <link rel="stylesheet" type="text/css" href="../style.css">
+</head>
+<body>
+
+
+<h1>Vehicle.java</h1>
+
+<table class="src">
+
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_1'/>
+1
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_1'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>package com.smartparking.model;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_2'/>
+2
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_2'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_3'/>
+3
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_3'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>import java.util.Objects;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_4'/>
+4
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_4'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_5'/>
+5
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_5'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>/** A vehicle identified by its registration number (R1, R2). */</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_6'/>
+6
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_6'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>public final class Vehicle {</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_7'/>
+7
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_7'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_8'/>
+8
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_8'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final String registrationNumber;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_9'/>
+9
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_9'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    private final VehicleType type;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_10'/>
+10
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_10'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_11'/>
+11
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_11'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    public Vehicle(String registrationNumber, VehicleType type) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_12'/>
+12
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_12'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (!RegistrationValidator.isValid(registrationNumber)) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_13'/>
+13
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_13'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Invalid registration number: &#34; + registrationNumber);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_14'/>
+14
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_14'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_15'/>
+15
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_15'>1</a>
+<span>
+1. &#60;init&#62; : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (type == null) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_16'/>
+16
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_16'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>            throw new IllegalArgumentException(&#34;Vehicle type is required&#34;);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_17'/>
+17
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_17'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>        }</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_18'/>
+18
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_18'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.registrationNumber = RegistrationValidator.normalize(registrationNumber);</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_19'/>
+19
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_19'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        this.type = type;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_20'/>
+20
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_20'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_21'/>
+21
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_21'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_22'/>
+22
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_22'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public String getRegistrationNumber() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_23'/>
+23
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_23'>1</a>
+<span>
+1. getRegistrationNumber : replaced return value with &#34;&#34; for com/smartparking/model/Vehicle::getRegistrationNumber &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return registrationNumber;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_24'/>
+24
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_24'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_25'/>
+25
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_25'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_26'/>
+26
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_26'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public VehicleType getType() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_27'/>
+27
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_27'>1</a>
+<span>
+1. getType : replaced return value with null for com/smartparking/model/Vehicle::getType &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return type;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_28'/>
+28
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_28'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_29'/>
+29
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_29'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_30'/>
+30
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_30'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_31'/>
+31
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_31'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public boolean equals(Object o) {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_32'/>
+32
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_32'>2</a>
+<span>
+1. equals : replaced boolean return with false for com/smartparking/model/Vehicle::equals &rarr; NO_COVERAGE<br/>
+2. equals : negated conditional &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        if (this == o) return true;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_33'/>
+33
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_33'>2</a>
+<span>
+1. equals : negated conditional &rarr; KILLED<br/>
+2. equals : replaced boolean return with true for com/smartparking/model/Vehicle::equals &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        if (!(o instanceof Vehicle)) return false;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_34'/>
+34
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_34'></a>
+<span>
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class=''>        Vehicle other = (Vehicle) o;</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_35'/>
+35
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_35'>3</a>
+<span>
+1. equals : negated conditional &rarr; KILLED<br/>
+2. equals : negated conditional &rarr; KILLED<br/>
+3. equals : replaced boolean return with true for com/smartparking/model/Vehicle::equals &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return registrationNumber.equals(other.registrationNumber) &#38;&#38; type == other.type;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_36'/>
+36
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_36'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_37'/>
+37
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_37'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_38'/>
+38
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_38'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_39'/>
+39
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_39'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public int hashCode() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_40'/>
+40
+</td>
+<td class='survived'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_40'>1</a>
+<span>
+1. hashCode : replaced int return with 0 for com/smartparking/model/Vehicle::hashCode &rarr; SURVIVED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='survived'>        return Objects.hash(registrationNumber, type);</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_41'/>
+41
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_41'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_42'/>
+42
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_42'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''></span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_43'/>
+43
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_43'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    @Override</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_44'/>
+44
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_44'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    public String toString() {</span></pre></td></tr>
+
+
+<tr>
+<td class='covered'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_45'/>
+45
+</td>
+<td class='killed'>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_45'>1</a>
+<span>
+1. toString : replaced return value with &#34;&#34; for com/smartparking/model/Vehicle::toString &rarr; KILLED<br/>
+
+</span>
+</span>
+</td>
+<td class='covered'><pre><span  class='killed'>        return registrationNumber + &#34; (&#34; + type + &#34;)&#34;;</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_46'/>
+46
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_46'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>    }</span></pre></td></tr>
+
+
+<tr>
+<td class='na'>
+<a name='org.pitest.mutationtest.report.html.SourceFile@6d31f106_47'/>
+47
+</td>
+<td class=''>
+<span class='pop'>
+<a href='#grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_47'></a>
+<span>
+</span>
+</span>
+</td>
+<td class=''><pre><span  class=''>}</span></pre></td></tr>
+
+
+
+<tr><td></td><td></td><td><h2>Mutations</h2></td></tr>
+
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_12'>12</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_12'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#5]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_15'>15</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_15'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>&#60;init&#62;<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:storedNormalised()]</span></span> negated conditional &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_23'>23</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_23'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getRegistrationNumber<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:storedNormalised()]</span></span> replaced return value with &#34;&#34; for com/smartparking/model/Vehicle::getRegistrationNumber &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_27'>27</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_27'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>getType<br/><b>Killed by : </b>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:ev()]</span></span> replaced return value with null for com/smartparking/model/Vehicle::getType &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_32'>32</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_32'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> negated conditional &rarr; KILLED</p> <p class='NO_COVERAGE'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>none</span></span> replaced boolean return with false for com/smartparking/model/Vehicle::equals &rarr; NO_COVERAGE</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_33'>33</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_33'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> replaced boolean return with true for com/smartparking/model/Vehicle::equals &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_35'>35</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_35'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>2.<span><b>2</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> negated conditional &rarr; KILLED</p> <p class='KILLED'><span class='pop'>3.<span><b>3</b><br/><b>Location : </b>equals<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> replaced boolean return with true for com/smartparking/model/Vehicle::equals &rarr; KILLED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_40'>40</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_40'/> 
+
+<p class='SURVIVED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>hashCode<br/><b>Killed by : </b>none</span></span> replaced int return with 0 for com/smartparking/model/Vehicle::hashCode &rarr; SURVIVED</p> 
+</td>
+</tr>
+<tr>
+<td><a href='#org.pitest.mutationtest.report.html.SourceFile@6d31f106_45'>45</a></td> 
+<td></td>
+<td>
+
+<a name='grouporg.pitest.mutationtest.report.html.SourceFile@6d31f106_45'/> 
+
+<p class='KILLED'><span class='pop'>1.<span><b>1</b><br/><b>Location : </b>toString<br/><b>Killed by : </b>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()]</span></span> replaced return value with &#34;&#34; for com/smartparking/model/Vehicle::toString &rarr; KILLED</p> 
+</td>
+</tr>
+
+</table>
+
+
+<h2>Active mutators</h2>
+<ul>
+<li class='mutator'>CONDITIONALS_BOUNDARY</li>
+<li class='mutator'>EMPTY_RETURNS</li>
+<li class='mutator'>FALSE_RETURNS</li>
+<li class='mutator'>INCREMENTS</li>
+<li class='mutator'>INVERT_NEGS</li>
+<li class='mutator'>MATH</li>
+<li class='mutator'>NEGATE_CONDITIONALS</li>
+<li class='mutator'>NULL_RETURNS</li>
+<li class='mutator'>PRIMITIVE_RETURNS</li>
+<li class='mutator'>TRUE_RETURNS</li>
+<li class='mutator'>VOID_METHOD_CALLS</li>
+
+</ul>
+
+<h2>Tests examined</h2>
+<ul>
+<li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:sameVehicleDifferentFormat()] (4 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#5] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#7] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#1] (2 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#10] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#6] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#8] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#4] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:storedNormalised()] (1 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[method:typeRequired()] (2 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#9] (2 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#3] (2 ms)</li><li>com.smartparking.RegistrationValidatorTest.[engine:junit-jupiter]/[class:com.smartparking.RegistrationValidatorTest]/[test-template:invalidClasses(java.lang.String, java.lang.String)]/[test-template-invocation:#2] (3 ms)</li><li>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:ev()] (1 ms)</li><li>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:motorcycle()] (1 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:reserve()] (2 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:reserveWhenFull()] (2 ms)</li><li>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:car()] (1 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:batchExpiryAtLimit()] (1 ms)</li><li>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:motorcycleFull()] (2 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:cancel()] (1 ms)</li><li>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:carNeverUsesEvSlot()] (2 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:exitBeforeEntry()] (1 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:registrationStoredNormalised()] (3 ms)</li><li>com.smartparking.VehicleAllocationTest.[engine:junit-jupiter]/[class:com.smartparking.VehicleAllocationTest]/[method:evFallsBackToCarSlot()] (3 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:checkInAfterCancel()] (2 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:ticketNumbering()] (3 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:duplicateEntrySameFormat()] (3 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:normalEntry()] (2 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:checkIn()] (1 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[test-template:checkInWithinWindow(java.lang.String, int)]/[test-template-invocation:#2] (1 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:payBeforeExit()] (3 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[test-template:checkInWithinWindow(java.lang.String, int)]/[test-template-invocation:#3] (1 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:batchExpiryAfterLimit()] (3 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:checkInAfterWindow()] (4 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:cancelAfterExpiry()] (3 ms)</li><li>com.smartparking.FeeDecisionTableTest.[engine:junit-jupiter]/[class:com.smartparking.FeeDecisionTableTest]/[method:nonMemberLostTicketThroughParkingLot()] (1 ms)</li><li>com.smartparking.FeeDecisionTableTest.[engine:junit-jupiter]/[class:com.smartparking.FeeDecisionTableTest]/[method:memberLostTicketThroughParkingLot()] (2 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:doubleCheckIn()] (3 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[test-template:checkInWithinWindow(java.lang.String, int)]/[test-template-invocation:#1] (3 ms)</li><li>com.smartparking.ReservationServiceTest.[engine:junit-jupiter]/[class:com.smartparking.ReservationServiceTest]/[method:checkInWhileAlreadyInside()] (3 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:parkingFull()] (7 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[method:zeroFeeZeroAmount()] (1 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:insideStatusFollowsEntryAndExit()] (2 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:lostTicketLookupIsFormatInsensitive()] (3 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:historyAndSlotListing()] (2 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[method:nullMethod()] (4 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:payTwice()] (2 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[method:cashWithChange()] (2 ms)</li><li>com.smartparking.ParkingSlotStateTransitionTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingSlotStateTransitionTest]/[method:outOfServiceSlotNotAllocated()] (11 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:duplicateEntryDifferentFormat()] (10 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[method:cardOverpayment()] (4 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:digitalExactAmount(java.lang.String, com.smartparking.model.PaymentMethod)]/[test-template-invocation:#2] (3 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:rejectedAmounts(java.lang.String, int, java.lang.String)]/[test-template-invocation:#3] (4 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:acceptedAmounts(java.lang.String, int, int)]/[test-template-invocation:#1] (3 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:ticketDuration()] (4 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:normalExit()] (3 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:digitalExactAmount(java.lang.String, com.smartparking.model.PaymentMethod)]/[test-template-invocation:#1] (5 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:endToEndWithReservation()] (1 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:acceptedAmounts(java.lang.String, int, int)]/[test-template-invocation:#2] (9 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:rejectedAmounts(java.lang.String, int, java.lang.String)]/[test-template-invocation:#1] (10 ms)</li><li>com.smartparking.PaymentProcessorTest.[engine:junit-jupiter]/[class:com.smartparking.PaymentProcessorTest]/[test-template:rejectedAmounts(java.lang.String, int, java.lang.String)]/[test-template-invocation:#2] (11 ms)</li><li>com.smartparking.FeeDecisionTableTest.[engine:junit-jupiter]/[class:com.smartparking.FeeDecisionTableTest]/[method:memberDiscountViaReservation()] (8 ms)</li><li>com.smartparking.ParkingLotScenarioTest.[engine:junit-jupiter]/[class:com.smartparking.ParkingLotScenarioTest]/[method:receiptDetails()] (61 ms)</li>
+</ul>
+
+<br/>
+
+Report generated by <a href='https://pitest.org'>PIT</a> 1.15.8
+
+</body>
+</html>
