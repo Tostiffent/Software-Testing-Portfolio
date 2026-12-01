@@ -15,7 +15,7 @@ public final class Vehicle {
         if (type == null) {
             throw new IllegalArgumentException("Vehicle type is required");
         }
-        this.registrationNumber = registrationNumber.trim();
+        this.registrationNumber = RegistrationValidator.normalize(registrationNumber);
         this.type = type;
     }
 

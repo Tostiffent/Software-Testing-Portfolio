@@ -1,6 +1,7 @@
 package com.smartparking.service;
 
 import com.smartparking.model.ParkingSlot;
+import com.smartparking.model.RegistrationValidator;
 import com.smartparking.model.SlotState;
 import com.smartparking.model.Ticket;
 import com.smartparking.model.Vehicle;
@@ -85,7 +86,7 @@ public class ParkingLot {
 
     /** Vehicle exits without its ticket: looked up by registration, penalty applied. */
     public Ticket exitWithLostTicket(String registrationNumber, LocalDateTime exitTime) {
-        Ticket ticket = activeByRegistration.get(registrationNumber);
+        Ticket ticket = activeByRegistration.get(RegistrationValidator.normalize(registrationNumber));
         if (ticket == null) {
             throw new IllegalArgumentException("Vehicle " + registrationNumber + " is not inside");
         }
@@ -103,7 +104,8 @@ public class ParkingLot {
     }
 
     public boolean isInside(String registrationNumber) {
-        return activeByRegistration.containsKey(registrationNumber);
+        return registrationNumber != null
+                && activeByRegistration.containsKey(RegistrationValidator.normalize(registrationNumber));
     }
 
     public int occupiedCount() {
