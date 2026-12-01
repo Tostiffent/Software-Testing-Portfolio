@@ -61,12 +61,11 @@ public class FeeCalculator {
             parkingCharge = (int) (fullDays * dailyCap(type) + partial);
         }
 
-        double total = parkingCharge;
+        // Member discount applies to the parking charge only (R11) ...
+        double total = member ? parkingCharge * (1 - MEMBER_DISCOUNT) : parkingCharge;
+        // ... the lost-ticket penalty is never discounted.
         if (lostTicket) {
             total += LOST_TICKET_PENALTY;
-        }
-        if (member) {
-            total = total * (1 - MEMBER_DISCOUNT);
         }
         return (int) Math.round(total);
     }
