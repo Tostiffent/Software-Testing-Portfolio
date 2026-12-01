@@ -1,0 +1,23 @@
+-------------------------------------------------------------------------------
+Test set: M3 Slot allocation by vehicle type - Equivalence Partitioning (R4, R6)
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 1, Errors: 0, Skipped: 0, Time elapsed: 0.058 s <<< FAILURE! -- in M3 Slot allocation by vehicle type - Equivalence Partitioning (R4, R6)
+com.smartparking.VehicleAllocationTest.evFallsBackToCarSlot -- Time elapsed: 0.007 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: EV must be allocated a free CAR slot when all EV slots are full (R4) ==> Unexpected exception thrown: com.smartparking.service.ParkingFullException: Parking full: no free slot for EV
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:62)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3249)
+	at com.smartparking.VehicleAllocationTest.evFallsBackToCarSlot(VehicleAllocationTest.java:60)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: com.smartparking.service.ParkingFullException: Parking full: no free slot for EV
+	at com.smartparking.service.ParkingLot.lambda$park$0(ParkingLot.java:65)
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403)
+	at com.smartparking.service.ParkingLot.park(ParkingLot.java:65)
+	at com.smartparking.VehicleAllocationTest.lambda$evFallsBackToCarSlot$0(VehicleAllocationTest.java:61)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+

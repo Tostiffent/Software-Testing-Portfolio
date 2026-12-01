@@ -1,0 +1,58 @@
+-------------------------------------------------------------------------------
+Test set: M3 Entry/Exit/Payment - Use-case scenarios (R4-R13)
+-------------------------------------------------------------------------------
+Tests run: 13, Failures: 3, Errors: 1, Skipped: 0, Time elapsed: 0.391 s <<< FAILURE! -- in M3 Entry/Exit/Payment - Use-case scenarios (R4-R13)
+com.smartparking.ParkingLotScenarioTest.lostTicketLookupIsFormatInsensitive -- Time elapsed: 0.044 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Lost-ticket lookup must find the vehicle regardless of how the number is typed ==> Unexpected exception thrown: java.lang.IllegalArgumentException: Vehicle ka-01-ab-1234 is not inside
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:62)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3249)
+	at com.smartparking.ParkingLotScenarioTest.lostTicketLookupIsFormatInsensitive(ParkingLotScenarioTest.java:123)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.IllegalArgumentException: Vehicle ka-01-ab-1234 is not inside
+	at com.smartparking.service.ParkingLot.exitWithLostTicket(ParkingLot.java:90)
+	at com.smartparking.ParkingLotScenarioTest.lambda$lostTicketLookupIsFormatInsensitive$6(ParkingLotScenarioTest.java:123)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+
+com.smartparking.ParkingLotScenarioTest.registrationStoredNormalised -- Time elapsed: 0.010 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: Unexpected exception thrown: java.lang.IllegalArgumentException: Invalid registration number: ka-01-ab-1234
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertDoesNotThrow.createAssertionFailedError(AssertDoesNotThrow.java:84)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:75)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:58)
+	at org.junit.jupiter.api.Assertions.assertDoesNotThrow(Assertions.java:3228)
+	at com.smartparking.ParkingLotScenarioTest.registrationStoredNormalised(ParkingLotScenarioTest.java:88)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+Caused by: java.lang.IllegalArgumentException: Invalid registration number: ka-01-ab-1234
+	at com.smartparking.model.Vehicle.<init>(Vehicle.java:13)
+	at com.smartparking.ParkingLotScenarioTest.car(ParkingLotScenarioTest.java:43)
+	at com.smartparking.ParkingLotScenarioTest.lambda$registrationStoredNormalised$2(ParkingLotScenarioTest.java:88)
+	at org.junit.jupiter.api.AssertDoesNotThrow.assertDoesNotThrow(AssertDoesNotThrow.java:71)
+	... 6 more
+
+com.smartparking.ParkingLotScenarioTest.duplicateEntryDifferentFormat -- Time elapsed: 0.008 s <<< FAILURE!
+org.opentest4j.AssertionFailedError: The same vehicle must not be admitted twice just because the number was typed differently (R5) ==> Expected java.lang.IllegalStateException to be thrown, but nothing was thrown.
+	at org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:152)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:73)
+	at org.junit.jupiter.api.AssertThrows.assertThrows(AssertThrows.java:39)
+	at org.junit.jupiter.api.Assertions.assertThrows(Assertions.java:3131)
+	at com.smartparking.ParkingLotScenarioTest.duplicateEntryDifferentFormat(ParkingLotScenarioTest.java:80)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
+com.smartparking.ParkingLotScenarioTest.endToEndWithReservation -- Time elapsed: 0.018 s <<< ERROR!
+java.lang.IllegalArgumentException: Insufficient amount: fee is Rs.90, tendered Rs.90
+	at com.smartparking.service.PaymentProcessor.pay(PaymentProcessor.java:25)
+	at com.smartparking.ParkingLotScenarioTest.endToEndWithReservation(ParkingLotScenarioTest.java:143)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
+
