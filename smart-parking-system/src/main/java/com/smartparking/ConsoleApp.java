@@ -49,7 +49,7 @@ public class ConsoleApp {
 
     void run() {
         System.out.println("==============================================");
-        System.out.println("   SMART PARKING MANAGEMENT SYSTEM  v1.0");
+        System.out.println("   SMART PARKING MANAGEMENT SYSTEM  v1.2");
         System.out.println("==============================================");
         while (true) {
             printMenu();
@@ -78,9 +78,9 @@ public class ConsoleApp {
     private void printMenu() {
         System.out.println();
         System.out.println("Clock: " + clock.format(FMT));
-        System.out.println(" 1 Show slots          2 Vehicle entry        3 Vehicle exit");
-        System.out.println(" 4 Lost-ticket exit    5 Pay ticket           6 Reserve slot");
-        System.out.println(" 7 Reservation check-in 8 Cancel reservation  9 Advance clock");
+        System.out.println(" 1 Show slots          2 Vehicle entry         3 Vehicle exit");
+        System.out.println(" 4 Lost-ticket exit    5 Pay ticket            6 Reserve slot");
+        System.out.println(" 7 Reservation check-in  8 Cancel reservation  9 Advance clock");
         System.out.println("10 Slot maintenance    0 Quit");
     }
 

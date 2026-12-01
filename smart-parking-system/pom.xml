@@ -6,7 +6,7 @@
 
     <groupId>com.smartparking</groupId>
     <artifactId>smart-parking-system</artifactId>
-    <version>1.0.0</version>
+    <version>1.2.0</version>
     <packaging>jar</packaging>
     <name>Smart Parking Management System</name>
 
