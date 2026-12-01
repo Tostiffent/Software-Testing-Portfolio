@@ -5,7 +5,7 @@
 | Document ID | SPMS-TP-01 |
 | Version | 1.0 |
 | Application | Smart Parking Management System v1.0 (Java 17 / Maven) |
-| Prepared by | Test Lead (Member 1) |
+| Prepared by | Rayyaan Farhan (Test Lead) |
 | Reviewed by | Whole team |
 | Standard followed | IEEE 829 (adapted) |
 
@@ -108,11 +108,11 @@ Test plan, test case design documents, test execution logs, defect reports, auto
 
 | # | Activity | Owner |
 |---|----------|-------|
-| 1 | Requirement analysis & test plan | Member 1 |
-| 2 | Test case design (EP, BVA, DT, ST) | Member 2 |
-| 3 | Test automation (JUnit, JaCoCo, PIT, CI) | Member 3 |
-| 4 | Execution cycles, defect logging, retesting | Member 4 |
-| 5 | Test summary report, conclusion | Member 1 + all |
+| 1 | Requirement analysis & test plan | Rayyaan Farhan |
+| 2 | Test case design (EP, BVA, DT, ST) | Rohan Rao |
+| 3 | Test automation (JUnit, JaCoCo, PIT, CI) | Rayyaan Farhan |
+| 4 | Execution cycles, defect logging, retesting | Sripaada Bhat |
+| 5 | Test summary report, conclusion | Rayyaan Farhan, Rohan Rao + all |
 
 ## 10. Risks and Mitigation
 
@@ -127,5 +127,5 @@ Test plan, test case design documents, test execution logs, defect reports, auto
 
 | Role | Name | Signature |
 |------|------|-----------|
-| Test Lead | _Member 1_ | |
-| Faculty | _Faculty name_ | |
+| Test Lead | Rayyaan Farhan (1MS23IS100) | |
+| Faculty | Dr. Pushpalatha M. N. | |

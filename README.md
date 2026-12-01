@@ -15,14 +15,13 @@
 
 | # | Name | Register / Roll No. | Role in the project |
 |---|------|---------------------|---------------------|
-| 1 | _Member 1 name_ | _Reg. No._ | Test Lead — test plan, requirements analysis, test summary |
-| 2 | _Member 2 name_ | _Reg. No._ | Test Designer — EP, BVA, decision table, state transition test cases |
-| 3 | _Member 3 name_ | _Reg. No._ | Automation Engineer — JUnit 5 suite, JaCoCo coverage, PIT mutation testing, CI |
-| 4 | _Member 4 name_ | _Reg. No._ | Test Executor & Defect Analyst — execution cycles, defect reports, retesting |
+| 1 | Rayyaan Farhan | 1MS23IS100 | Test Lead & Automation Engineer — test plan, JUnit 5 suite, JaCoCo, PIT mutation testing, CI, test summary |
+| 2 | Rohan Rao | 1MS23IS102 | Test Designer — EP, BVA, decision table, state transition and scenario test cases, traceability matrix |
+| 3 | Sripaada Bhat | 1MS23IS138 | Test Executor & Defect Analyst — execution cycles, defect reports, retesting, screenshots |
 
-- **Course:** _Course / Programme_  **Semester / Section:** _Sem / Sec_
-- **Faculty in charge:** _Faculty name_
-- **Institution:** _Institution name_
+- **Department:** Information Science & Engineering
+- **Faculty in charge:** Dr. Pushpalatha M. N.
+- **Institution:** Ramaiah Institute of Technology, Bangalore, India (Autonomous Institute, Affiliated to VTU)
 
 ---
 
@@ -114,7 +113,6 @@ mvn -q compile exec:java                   # launch the interactive console app
 
 | Member | Contribution | Main artefacts |
 |--------|--------------|----------------|
-| _Member 1_ | Requirement analysis (R1–R13), test plan, test summary report, conclusion | `01_Test_Plan/`, `06_Test_Reports/Test_Summary_Report.md`, `Conclusion.md` |
-| _Member 2_ | Test case design using EP, BVA, decision table and state transition; traceability matrix | `02_Test_Case_Design/` |
-| _Member 3_ | Application code, JUnit 5 test suite, JaCoCo, PIT mutation testing, CI, defect fixes | `smart-parking-system/`, `05_Test_Automation/`, `.github/` |
-| _Member 4_ | Executed the 4 test cycles, analysed failures, wrote and tracked defect reports, retesting, screenshots | `03_Test_Execution/`, `04_Defect_Reports/`, `07_Screenshots/` |
+| Rayyaan Farhan (1MS23IS100) | Requirement analysis (R1–R13), test plan, application code, JUnit 5 test suite, JaCoCo, PIT mutation testing, CI, defect fixes, test summary report | `01_Test_Plan/`, `smart-parking-system/`, `05_Test_Automation/`, `.github/`, `06_Test_Reports/` |
+| Rohan Rao (1MS23IS102) | Test case design using EP, BVA, decision table, state transition and scenarios; traceability matrix; conclusion | `02_Test_Case_Design/`, `Conclusion.md` |
+| Sripaada Bhat (1MS23IS138) | Executed the 4 test cycles, analysed failures, wrote and tracked defect reports, retesting, screenshots | `03_Test_Execution/`, `04_Defect_Reports/`, `07_Screenshots/` |

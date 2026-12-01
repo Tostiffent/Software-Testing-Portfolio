@@ -6,7 +6,7 @@
 | Application | Smart Parking Management System (Java 17 / Maven) |
 | Builds tested | v1.0 → v1.1 → v1.2 |
 | Test plan | [SPMS-TP-01](../01_Test_Plan/Test_Plan.md) |
-| Prepared by | Test Lead (Member 1) with the team |
+| Prepared by | Rayyaan Farhan (Test Lead) with Rohan Rao and Sripaada Bhat |
 
 ---
 
@@ -106,7 +106,6 @@ Detailed logs: [03_Test_Execution](../03_Test_Execution/README.md)
 
 | Role | Name | Date | Signature |
 |------|------|------|-----------|
-| Test Lead | _Member 1_ | | |
-| Test Designer | _Member 2_ | | |
-| Automation Engineer | _Member 3_ | | |
-| Test Executor | _Member 4_ | | |
+| Test Lead & Automation | Rayyaan Farhan (1MS23IS100) | | |
+| Test Designer | Rohan Rao (1MS23IS102) | | |
+| Test Executor & Defect Analyst | Sripaada Bhat (1MS23IS138) | | |
